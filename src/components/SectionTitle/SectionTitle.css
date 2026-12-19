@@ -1,0 +1,99 @@
+/* ============================================================
+   Reusable Centered Animated SectionTitle Component
+   ============================================================ */
+
+.section-title-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.section-title-block__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-2xs) var(--space-sm);
+  margin-bottom: var(--space-sm);
+  border-radius: var(--radius-full);
+  background-color: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.section-title-block__heading {
+  font-family: var(--font-heading);
+  font-size: var(--fs-section-title);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--color-heading);
+}
+
+.section-title-block__highlight {
+  color: var(--color-accent);
+}
+
+/* Decorative Animated Underline with Center Star */
+.section-title-block__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  width: 100%;
+  max-width: 220px;
+  margin-top: var(--space-sm);
+}
+
+.section-title-block__line {
+  flex: 1;
+  height: 1.5px;
+  border-radius: var(--radius-full);
+  background: var(--gradient-title-line);
+  background-size: 200% 100%;
+  animation: underlineShimmer 3.6s ease-in-out infinite;
+}
+
+.section-title-block__star {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent);
+  filter: drop-shadow(var(--shadow-dot-cyan));
+  animation: starGlowPulse 2.6s ease-in-out infinite;
+}
+
+.section-title-block__star-svg {
+  display: block;
+}
+
+.section-title-block__subtitle {
+  margin: var(--space-sm) auto 0;
+  max-width: 600px;
+}
+
+@keyframes underlineShimmer {
+  0%, 100% {
+    background-position: 0% 50%;
+    opacity: 0.65;
+  }
+  50% {
+    background-position: 100% 50%;
+    opacity: 1;
+  }
+}
+
+@keyframes starGlowPulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.22) rotate(12deg);
+    opacity: 1;
+  }
+}

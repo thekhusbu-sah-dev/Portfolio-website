@@ -1,0 +1,223 @@
+/* ============================================================
+   Skills Section — Animated Cards, Progress Bars & Skill Pills
+   ============================================================ */
+
+.skills__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+/* ── Card Entrance & Hover Elevation (Extends Global .card) ── */
+.skills__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 600ms var(--ease-expo-out),
+    transform 600ms var(--ease-expo-out),
+    border-color var(--transition-base),
+    background-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.skills__card--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays for scroll reveal (0.08s per card; hover states stay 0s) */
+.skills__card--delay-0 { transition-delay: 0s, 0s, 0s, 0s, 0s; }
+.skills__card--delay-1 { transition-delay: 0.08s, 0.08s, 0s, 0s, 0s; }
+.skills__card--delay-2 { transition-delay: 0.16s, 0.16s, 0s, 0s, 0s; }
+.skills__card--delay-3 { transition-delay: 0.24s, 0.24s, 0s, 0s, 0s; }
+.skills__card--delay-4 { transition-delay: 0.32s, 0.32s, 0s, 0s, 0s; }
+.skills__card--delay-5 { transition-delay: 0.4s, 0.4s, 0s, 0s, 0s; }
+
+/* Immediate feedback on hover regardless of entrance stagger */
+.skills__card--visible:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-accent);
+  transition-delay: 0s;
+}
+
+/* ── Card Header ── */
+.skills__card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.skills__card-title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--color-heading);
+  letter-spacing: -0.015em;
+}
+
+.skills__card-tag {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--color-accent);
+  padding: var(--space-2xs) var(--space-xs);
+  border-radius: var(--radius-sm);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+}
+
+/* ── Progress Bars List ── */
+.skills__bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.skills__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.skills__item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.skills__item-name {
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.skills__item-percent {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.skills__bar-track {
+  position: relative;
+  width: 100%;
+  height: 7px;
+  border-radius: var(--radius-full);
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.skills__bar-fill {
+  position: relative;
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  box-shadow: var(--shadow-progress);
+  transition:
+    width 1000ms var(--ease-expo-out),
+    filter var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+/* Subtle glowing tip at leading edge */
+.skills__bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--white);
+  box-shadow: var(--shadow-sparkle);
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.skills__card--visible .skills__bar-fill::after {
+  opacity: 1;
+}
+
+/* Stagger progress bar fills in sync with card entrance & counter (hover glow stays 0s) */
+.skills__card--delay-0 .skills__bar-fill { transition-delay: 0s, 0s, 0s; }
+.skills__card--delay-1 .skills__bar-fill { transition-delay: 0.08s, 0s, 0s; }
+.skills__card--delay-2 .skills__bar-fill { transition-delay: 0.16s, 0s, 0s; }
+.skills__card--delay-3 .skills__bar-fill { transition-delay: 0.24s, 0s, 0s; }
+.skills__card--delay-4 .skills__bar-fill { transition-delay: 0.32s, 0s, 0s; }
+.skills__card--delay-5 .skills__bar-fill { transition-delay: 0.4s, 0s, 0s; }
+
+/* Target widths driven from data-level (zero inline styles) */
+.skills__card--visible .skills__bar-fill[data-level='75'] { width: 75%; }
+.skills__card--visible .skills__bar-fill[data-level='78'] { width: 78%; }
+.skills__card--visible .skills__bar-fill[data-level='80'] { width: 80%; }
+.skills__card--visible .skills__bar-fill[data-level='82'] { width: 82%; }
+.skills__card--visible .skills__bar-fill[data-level='85'] { width: 85%; }
+.skills__card--visible .skills__bar-fill[data-level='88'] { width: 88%; }
+.skills__card--visible .skills__bar-fill[data-level='90'] { width: 90%; }
+.skills__card--visible .skills__bar-fill[data-level='92'] { width: 92%; }
+.skills__card--visible .skills__bar-fill[data-level='95'] { width: 95%; }
+
+/* Brighten progress bar on card hover */
+.skills__card--visible:hover .skills__bar-fill {
+  filter: brightness(1.18);
+  box-shadow: var(--shadow-dot-cyan);
+  transition-delay: 0s;
+}
+
+/* ── Pill Categories (AI & Productivity / Core Concepts) ── */
+.skills__pills-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  flex: 1;
+}
+
+/* Inherits global p (--font-body, --text-body-size, --line-height-body, --color-paragraph) */
+.skills__card-desc {
+  margin: 0;
+}
+
+.skills__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: auto;
+}
+
+/* ── Responsive Grid (1-col Mobile, 2-col Tablet, 3-col Desktop) ── */
+@media (min-width: 640px) {
+  .skills__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .skills__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills__card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .skills__bar-fill {
+    transition: none;
+  }
+}

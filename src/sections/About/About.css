@@ -1,0 +1,293 @@
+/* ============================================================
+   About Section — Dark Slate Theme + 5-Card Side-by-Side Hover Fan
+   ============================================================ */
+
+.about {
+  background-color: var(--bg-primary);
+  color: var(--color-paragraph);
+  overflow: hidden;
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+/* ── Left Column: 5-Image Interactive Dark Stack ── */
+.about__stack-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.about__stack {
+  position: relative;
+  width: 265px;
+  height: 340px;
+  margin: var(--space-sm) auto;
+  perspective: 1200px;
+}
+
+.about__photo-card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  box-shadow: var(--card-shadow);
+  padding: 0;
+  text-align: left;
+  transform-origin: center 80%;
+  transition:
+    transform 480ms var(--ease-expo-out),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.about__card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 480ms var(--ease-expo-out);
+}
+
+.about__card-img--portrait {
+  object-position: 50% 12%;
+}
+
+.about__card-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--overlay-dark-fade) 0%,
+    transparent 52%
+  );
+}
+
+.about__card-label {
+  position: absolute;
+  left: var(--space-sm);
+  bottom: var(--space-sm);
+  z-index: 2;
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-full);
+  background-color: var(--glass-bg-strong);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--color-accent-light);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* Resting Stacked Deck */
+.about__photo-card--slot-0 {
+  z-index: 5;
+  transform: translate3d(0, 0, 0) rotate(0deg);
+}
+
+.about__photo-card--slot-1 {
+  z-index: 4;
+  transform: translate3d(14px, 4px, 0) rotate(4deg);
+}
+
+.about__photo-card--slot-2 {
+  z-index: 3;
+  transform: translate3d(-14px, 6px, 0) rotate(-5deg);
+}
+
+.about__photo-card--slot-3 {
+  z-index: 2;
+  transform: translate3d(22px, 10px, 0) rotate(8deg);
+}
+
+.about__photo-card--slot-4 {
+  z-index: 1;
+  transform: translate3d(-22px, 12px, 0) rotate(-8deg);
+}
+
+/* Clean Side-by-Side Hover Fan-Out */
+.about__stack:hover .about__photo-card--slot-0,
+.about__stack--fanned .about__photo-card--slot-0 {
+  z-index: 10;
+  transform: translate3d(0, -10px, 0) rotate(0deg) scale(1.02);
+}
+
+.about__stack:hover .about__photo-card--slot-1,
+.about__stack--fanned .about__photo-card--slot-1 {
+  z-index: 8;
+  transform: translate3d(84px, 0, 0) rotate(7deg) scale(0.96);
+}
+
+.about__stack:hover .about__photo-card--slot-2,
+.about__stack--fanned .about__photo-card--slot-2 {
+  z-index: 9;
+  transform: translate3d(-84px, 0, 0) rotate(-7deg) scale(0.96);
+}
+
+.about__stack:hover .about__photo-card--slot-3,
+.about__stack--fanned .about__photo-card--slot-3 {
+  z-index: 6;
+  transform: translate3d(154px, 14px, 0) rotate(12deg) scale(0.91);
+}
+
+.about__stack:hover .about__photo-card--slot-4,
+.about__stack--fanned .about__photo-card--slot-4 {
+  z-index: 7;
+  transform: translate3d(-154px, 14px, 0) rotate(-12deg) scale(0.91);
+}
+
+.about__stack:hover .about__photo-card:hover,
+.about__stack--fanned .about__photo-card:hover {
+  z-index: 20;
+  border-color: var(--accent-border-strong);
+  box-shadow: var(--shadow-stack-hover);
+}
+
+.about__photo-card:hover .about__card-img {
+  transform: scale(1.05);
+}
+
+/* Hint */
+.about__stack-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background-color: var(--glass-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  padding: var(--space-2xs) var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--color-paragraph);
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.about__stack-hint:hover {
+  color: var(--color-accent-light);
+  border-color: var(--accent-border);
+  background-color: var(--accent-bg);
+}
+
+.about__hint-star {
+  color: var(--color-accent);
+  animation: pulseCursor 2.2s ease-in-out infinite;
+}
+
+/* ── Right Column: Bio, 2x2 Stats Grid, Skills & CTA ── */
+.about__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Inherits global p (--font-body, --text-body-size, --line-height-body, --color-paragraph) */
+.about__bio {
+  max-width: 580px;
+  margin-bottom: var(--space-lg);
+}
+
+.about__metrics {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.about__metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.about__metric-card:hover {
+  transform: translateY(-2px);
+}
+
+.about__metric-value {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  color: var(--color-accent);
+  line-height: 1.15;
+}
+
+.about__metric-label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.about__metric-sublabel {
+  font-size: var(--fs-xs);
+  color: var(--color-paragraph);
+}
+
+.about__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-lg);
+}
+
+.about__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* ── Responsive ── */
+@media (min-width: 1024px) {
+  .about__grid {
+    grid-template-columns: 1fr 1.05fr;
+    gap: var(--space-2xl);
+  }
+}
+
+@media (max-width: 767px) {
+  .about__stack {
+    width: 220px;
+    height: 290px;
+  }
+
+  .about__stack:hover .about__photo-card--slot-1,
+  .about__stack--fanned .about__photo-card--slot-1 {
+    transform: translate3d(40px, 0, 0) rotate(7deg) scale(0.96);
+  }
+
+  .about__stack:hover .about__photo-card--slot-2,
+  .about__stack--fanned .about__photo-card--slot-2 {
+    transform: translate3d(-40px, 0, 0) rotate(-7deg) scale(0.96);
+  }
+
+  .about__stack:hover .about__photo-card--slot-3,
+  .about__stack--fanned .about__photo-card--slot-3 {
+    transform: translate3d(72px, 12px, 0) rotate(11deg) scale(0.9);
+  }
+
+  .about__stack:hover .about__photo-card--slot-4,
+  .about__stack--fanned .about__photo-card--slot-4 {
+    transform: translate3d(-72px, 12px, 0) rotate(-11deg) scale(0.9);
+  }
+}
+
+@media (max-width: 480px) {
+  .about__metrics {
+    grid-template-columns: 1fr;
+  }
+}

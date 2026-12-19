@@ -1,0 +1,89 @@
+/* ============================================================
+   About Page — Header Offset, 4-Col Stats, Education & Approach
+   ============================================================ */
+
+.page-section-first {
+  padding-top: calc(var(--space-section) + var(--space-lg));
+  padding-bottom: var(--space-xl);
+}
+
+.about-page__stats-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.about-page__stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.about-page__stat-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-accent);
+}
+
+.about-page__journey-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.page-feature-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.page-feature-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-accent);
+}
+
+.page-feature-card__tag {
+  align-self: flex-start;
+  padding: var(--space-2xs) var(--space-xs);
+  border-radius: var(--radius-sm);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.page-feature-card__title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--color-heading);
+}
+
+.page-feature-card__text {
+  margin: 0;
+}
+
+.page-cta-center {
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .about-page__stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .about-page__journey-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-page__stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

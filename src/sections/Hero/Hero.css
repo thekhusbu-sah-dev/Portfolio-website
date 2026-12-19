@@ -1,0 +1,549 @@
+/* ============================================================
+   Hero Section — Kinetic Typography, Orbit Rings & Hexagon Portrait
+   ============================================================ */
+
+.hero {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: var(--space-section) var(--space-md) var(--space-xl);
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+}
+
+.hero__dot-grid {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--dot-grid-color) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.hero__container {
+  position: relative;
+  z-index: 10;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+/* ── Reveal Animations ── */
+.hero__reveal {
+  opacity: 0;
+  transform: translateY(1rem);
+  transition:
+    transform 900ms var(--ease-expo-out),
+    opacity 900ms var(--ease-expo-out);
+}
+
+.hero__reveal--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero__mask {
+  display: block;
+  overflow: hidden;
+}
+
+.hero__mask-inner {
+  display: block;
+  opacity: 0;
+  transform: translateY(100%);
+  transition:
+    transform 900ms var(--ease-expo-out),
+    opacity 900ms var(--ease-expo-out);
+}
+
+.hero__mask-inner--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero__delay-0 { transition-delay: 0ms; }
+.hero__delay-1 { transition-delay: 120ms; }
+.hero__delay-2 { transition-delay: 240ms; }
+.hero__delay-3 { transition-delay: 320ms; }
+.hero__delay-4 { transition-delay: 400ms; }
+.hero__delay-5 { transition-delay: 440ms; }
+
+/* ── Left Column ── */
+.hero__left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Chasing Border-Beam Eyebrow Pill */
+.hero__pill-wrap {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  padding: 1.5px;
+  background-color: var(--border-color);
+  margin-bottom: var(--space-md);
+}
+
+.hero__pill-beam-center {
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 420px;
+  height: 420px;
+  transform: translate(-50%, -50%);
+}
+
+.hero__pill-beam {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--gradient-border-beam);
+  animation: spin360 3s linear infinite;
+}
+
+.hero__pill-inner {
+  position: relative;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  border-radius: var(--radius-full);
+  background-color: var(--bg-secondary);
+  padding: var(--space-2xs) var(--space-sm);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-accent-light);
+}
+
+.hero__status-dot {
+  position: relative;
+  display: flex;
+  width: 8px;
+  height: 8px;
+}
+
+.hero__status-ping {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--status-success);
+  opacity: 0.75;
+  animation: pingDot 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.hero__status-core {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--status-success);
+}
+
+/* Headline */
+.hero__headline {
+  font-family: var(--font-heading);
+  font-size: var(--fs-hero);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  margin-bottom: var(--space-sm);
+}
+
+.hero__headline-line--white {
+  color: var(--color-heading);
+}
+
+.hero__headline-line--gradient {
+  background: var(--gradient-headline);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Role Typing Switcher */
+.hero__typing {
+  min-height: 1.75rem;
+  font-size: var(--fs-base);
+  color: var(--color-paragraph);
+  margin-bottom: var(--space-sm);
+}
+
+.hero__typing-role {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.hero__typing-cursor {
+  color: var(--color-accent);
+  margin-left: 2px;
+  animation: pulseCursor 1.4s ease-in-out infinite;
+}
+
+/* Description — Inherits global p typography (--font-body, --text-body-size, --line-height-body, --color-paragraph) */
+.hero__description {
+  max-width: 36rem;
+  margin-bottom: var(--space-md);
+}
+
+/* Actions & Social Buttons */
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.hero__social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-strong);
+  background-color: var(--glass-bg);
+  color: var(--color-text-muted);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.hero__social-btn:hover {
+  border-color: var(--accent-border-strong);
+  background-color: var(--card-bg-hover);
+  color: var(--color-accent-light);
+  transform: translateY(-2px);
+}
+
+/* ── Right Column: 3 Orbit Rings + Glowing Hexagon Portrait ── */
+.hero__showcase {
+  position: relative;
+  width: 330px;
+  height: 330px;
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__halo {
+  pointer-events: none;
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-sky-halo);
+  filter: blur(48px);
+}
+
+/* Ring 1: Outer Dashed */
+.hero__orbit-outer {
+  pointer-events: none;
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: var(--radius-full);
+  border: 1px dashed var(--accent-orbit-dashed);
+  animation: spinReverse360 28s linear infinite;
+  z-index: 0;
+}
+
+.hero__dot-outer-top {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent-hover);
+  box-shadow: var(--shadow-orbit-dot);
+  transform: translate(-50%, -50%);
+}
+
+.hero__dot-outer-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent-light);
+  box-shadow: 0 0 8px var(--accent-sky-trail);
+  transform: translate(-50%, 50%);
+}
+
+/* Ring 2: Middle Subtle Track */
+.hero__orbit-middle {
+  pointer-events: none;
+  position: absolute;
+  width: 296px;
+  height: 296px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--accent-orbit-subtle);
+  animation: spinReverse360 12s linear infinite;
+  z-index: 0;
+}
+
+.hero__dot-middle-right {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent);
+  box-shadow: var(--shadow-orbit-dot);
+  transform: translate(50%, -50%);
+}
+
+/* Ring 3: Inner Rotating Glowing Light Arc */
+.hero__orbit-inner {
+  pointer-events: none;
+  position: absolute;
+  width: 274px;
+  height: 274px;
+  border-radius: var(--radius-full);
+  animation: spin360 6s linear infinite;
+  z-index: 0;
+}
+
+.hero__orbit-trail,
+.hero__orbit-trail-blur {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+  padding: 2.5px;
+  background: var(--gradient-orbit-trail);
+  -webkit-mask:
+    linear-gradient(var(--white) 0 0) content-box,
+    linear-gradient(var(--white) 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(var(--white) 0 0) content-box,
+    linear-gradient(var(--white) 0 0);
+  mask-composite: exclude;
+}
+
+.hero__orbit-trail-blur {
+  inset: -2px;
+  filter: blur(6px);
+  opacity: 0.9;
+}
+
+.hero__dot-sparkle {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--white);
+  box-shadow: var(--shadow-sparkle);
+  transform: translate(-50%, -50%);
+}
+
+/* Hexagon Portrait Frame */
+.hero__hex-frame {
+  width: 215px;
+  height: 245px;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__hex-glow {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  filter:
+    drop-shadow(0 0 16px var(--accent-sky-soft))
+    drop-shadow(0 0 34px var(--accent-sky-glow));
+  transition: filter var(--transition-slow);
+}
+
+.hero__showcase:hover .hero__hex-glow {
+  filter:
+    drop-shadow(0 0 22px var(--accent-sky-bright))
+    drop-shadow(0 0 42px var(--accent-glow));
+}
+
+.hero__hex-outer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--gradient-hex-rim);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+.hero__hex-inner {
+  position: absolute;
+  inset: 3px;
+  background-color: var(--bg-primary);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  overflow: hidden;
+}
+
+.hero__portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 10%;
+  transition: transform var(--transition-slow) ease-out;
+}
+
+.hero__showcase:hover .hero__portrait-img {
+  transform: scale(1.05);
+}
+
+.hero__hex-svg {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__hex-svg-stroke {
+  stroke: var(--color-accent-sky);
+}
+
+/* 4 Tech Badges */
+.hero__tech-anchor {
+  position: absolute;
+  z-index: 20;
+  transform: translate(-50%, -50%);
+}
+
+.hero__tech-pos--tr { top: 16%; left: 93%; }
+.hero__tech-pos--bl { top: 84%; left: 7%; }
+.hero__tech-pos--br { top: 84%; left: 93%; }
+
+.hero__tech-bob {
+  animation: bounceSubtle 4s ease-in-out infinite;
+}
+
+.hero__badge-float--1 { animation-delay: 0.8s; }
+.hero__badge-float--2 { animation-delay: 1.6s; }
+.hero__badge-float--3 { animation-delay: 2.4s; }
+
+.hero__tech-badge {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background-color: var(--glass-bg-strong);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--card-shadow-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.hero__tech-badge:hover,
+.hero__tech-badge:focus-visible {
+  transform: scale(1.15);
+  border-color: var(--accent-border-strong);
+}
+
+.hero__tooltip {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-secondary);
+  padding: var(--space-2xs) var(--space-xs);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 500;
+  color: var(--color-heading);
+  white-space: nowrap;
+  opacity: 0;
+  box-shadow: var(--card-shadow);
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.hero__tooltip--top { top: -2rem; }
+.hero__tooltip--bottom { bottom: -2rem; }
+
+.hero__tech-badge:hover .hero__tooltip,
+.hero__tech-badge:focus-visible .hero__tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Official Tech SVG Colors */
+.hero-icon__react-svg { animation: spin360 12s linear infinite; }
+.hero-icon__react-core { fill: var(--tech-react); }
+.hero-icon__react-ring { stroke: var(--tech-react); stroke-width: 1.4; }
+.hero-icon__node-outer {
+  fill: var(--tech-node-fill);
+  stroke: var(--tech-node);
+  stroke-width: 1.7;
+}
+.hero-icon__node-inner { fill: var(--tech-node); }
+.hero-icon__mongo-leaf { fill: var(--tech-mongo); }
+.hero-icon__mongo-vein { stroke: var(--tech-mongo-vein); stroke-width: 1.1; opacity: 0.7; }
+
+/* ── Responsive Breakpoints ── */
+@media (min-width: 640px) {
+  .hero__typing {
+    font-size: var(--fs-lg);
+  }
+
+  .hero__showcase {
+    width: 370px;
+    height: 370px;
+  }
+
+  .hero__orbit-outer {
+    width: 356px;
+    height: 356px;
+  }
+
+  .hero__orbit-middle {
+    width: 328px;
+    height: 328px;
+  }
+
+  .hero__orbit-inner {
+    width: 300px;
+    height: 300px;
+  }
+
+  .hero__hex-frame {
+    width: 235px;
+    height: 268px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero__grid {
+    grid-template-columns: 7fr 5fr;
+    gap: var(--space-xl);
+  }
+}

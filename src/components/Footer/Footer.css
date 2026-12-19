@@ -1,0 +1,275 @@
+/* ============================================================
+   Footer Component — 3-Column Dark Grid & Sub-Footer Bar
+   ============================================================ */
+
+.footer {
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  padding: var(--space-xl) 0 var(--space-md);
+}
+
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* ── 3-Column Main Grid ── */
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+/* Left Column: Brand, Tagline & Availability */
+.footer__brand-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.footer__brand {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-heading);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-heading);
+  transition: opacity var(--transition-fast);
+}
+
+.footer__brand:hover {
+  opacity: 0.9;
+}
+
+.footer__brand-bracket {
+  color: var(--color-accent);
+}
+
+.footer__brand-name {
+  color: var(--color-heading);
+}
+
+/* Inherits global p (--font-body, --text-body-size, --line-height-body, --color-paragraph) */
+.footer__tagline {
+  max-width: 340px;
+  margin: 0;
+}
+
+.footer__availability {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-full);
+  background: var(--glass-bg);
+  border: 1px solid var(--border-color);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.footer__status-dot {
+  position: relative;
+  display: inline-flex;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+}
+
+.footer__status-ping {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--status-success);
+  opacity: 0.75;
+  animation: pingDot 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.footer__status-core {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--status-success);
+}
+
+/* Column Headings */
+.footer__col-title {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-sm);
+}
+
+/* Middle Column: Quick Navigation */
+.footer__nav-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer__nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+}
+
+.footer__nav-link {
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--color-paragraph);
+  transition:
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.footer__nav-link:hover {
+  color: var(--color-accent);
+  transform: translateX(4px);
+}
+
+/* Right Column: Connect & Resume */
+.footer__connect-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footer__socials {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.footer__social-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-strong);
+  background: var(--glass-bg);
+  color: var(--color-text-muted);
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.footer__social-link:hover,
+.footer__social-link:focus-visible {
+  color: var(--color-accent);
+  border-color: var(--accent-border-strong);
+  background: var(--accent-bg);
+  transform: translateY(-2px);
+}
+
+.footer__social-tooltip {
+  pointer-events: none;
+  position: absolute;
+  bottom: calc(100% + var(--space-xs));
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: var(--space-2xs) var(--space-xs);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-primary);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  color: var(--color-heading);
+  white-space: nowrap;
+  opacity: 0;
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.footer__social-link:hover .footer__social-tooltip,
+.footer__social-link:focus-visible .footer__social-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.footer__resume-wrap {
+  display: flex;
+}
+
+/* ── Bottom Bar (Sub-Footer) ── */
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--border-color);
+}
+
+.footer__copy {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--color-paragraph);
+  margin: 0;
+}
+
+.footer__back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  padding: var(--space-2xs) var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.footer__back-top:hover {
+  color: var(--color-accent);
+  border-color: var(--accent-border-strong);
+  background: var(--accent-bg);
+}
+
+.footer__back-arrow {
+  display: inline-block;
+  transition: transform var(--transition-fast);
+}
+
+.footer__back-top:hover .footer__back-arrow {
+  transform: translateY(-2px);
+}
+
+/* ── Responsive Breakpoints ── */
+@media (min-width: 768px) {
+  .footer__grid {
+    grid-template-columns: 1.4fr 0.8fr 1fr;
+    gap: var(--space-xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

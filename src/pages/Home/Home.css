@@ -1,0 +1,9 @@
+/* ============================================================
+   Home Page Container
+   Individual section styling is scoped to src/sections/*
+   ============================================================ */
+
+.home-page {
+  display: flex;
+  flex-direction: column;
+}

@@ -1,0 +1,104 @@
+/* ============================================================
+   Reusable Animated Pill Button Component
+   ============================================================ */
+
+.ui-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: 0.82rem var(--space-md);
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  border: 1px solid transparent;
+  transition:
+    transform var(--transition-base),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+/* Angled Glossy Sweep / Shine Layer */
+.ui-btn::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  top: -20%;
+  left: -40%;
+  width: 45%;
+  height: 140%;
+  background: var(--gradient-btn-shine);
+  transform: translateX(-140%) skewX(-22deg);
+  transition: transform 650ms var(--ease-expo-out);
+  z-index: 1;
+}
+
+.ui-btn:hover::before {
+  transform: translateX(360%) skewX(-22deg);
+}
+
+.ui-btn__label,
+.ui-btn__icon {
+  position: relative;
+  z-index: 2;
+}
+
+.ui-btn__icon {
+  display: inline-flex;
+  align-items: center;
+  transition: transform var(--transition-base) var(--ease-expo-out);
+}
+
+.ui-btn:hover .ui-btn__icon {
+  transform: translateX(4px);
+}
+
+.ui-btn--tracking {
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.ui-btn--primary {
+  background-color: var(--color-accent);
+  color: var(--color-text-on-accent);
+  box-shadow: var(--shadow-btn-primary);
+}
+
+.ui-btn--primary:hover {
+  background-color: var(--color-accent-hover);
+  box-shadow: var(--shadow-btn-hover);
+  transform: translateY(-2px);
+}
+
+.ui-btn--secondary {
+  background-color: var(--glass-bg);
+  color: var(--color-heading);
+  border-color: var(--border-strong);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-weight: 600;
+}
+
+.ui-btn--secondary:hover {
+  background-color: var(--card-bg-hover);
+  border-color: var(--accent-border-strong);
+  box-shadow: var(--shadow-btn-hover);
+  transform: translateY(-2px);
+}
+
+.ui-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.ui-btn:disabled:hover::before {
+  transform: translateX(-140%) skewX(-22deg);
+}

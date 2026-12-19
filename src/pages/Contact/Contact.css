@@ -1,0 +1,121 @@
+/* ============================================================
+   Contact Page — Direct Connect Strip & Availability Badge
+   ============================================================ */
+
+.page-section-first {
+  padding-top: calc(var(--space-section) + var(--space-lg));
+  padding-bottom: var(--space-xl);
+}
+
+.contact-page__textarea {
+  resize: none;
+  min-height: 132px;
+  flex: 1;
+}
+
+.contact-page__strip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.contact-page__strip-links {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
+}
+
+.contact-page__strip-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--glass-bg);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.contact-page__strip-item:hover {
+  border-color: var(--color-accent);
+  background: var(--accent-bg);
+  transform: translateY(-2px);
+}
+
+.contact-page__strip-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.contact-page__strip-value {
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--color-heading);
+  word-break: break-word;
+}
+
+.contact-page__strip-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--border-color);
+}
+
+.contact-page__response-note {
+  margin: 0;
+}
+
+.contact-page__availability {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  background: var(--glass-bg);
+  border: 1px solid var(--border-color);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.contact-page__status-dot {
+  position: relative;
+  display: inline-flex;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+}
+
+.contact-page__status-ping {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--status-success);
+  opacity: 0.75;
+  animation: pingDot 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.contact-page__status-core {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--status-success);
+}
+
+@media (min-width: 768px) {
+  .contact-page__strip-links {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
