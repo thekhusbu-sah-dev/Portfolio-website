@@ -30,6 +30,8 @@
 .project-card--delay-3 { animation-delay: 0.18s; }
 .project-card--delay-4 { animation-delay: 0.24s; }
 .project-card--delay-5 { animation-delay: 0.3s; }
+.project-card--delay-6 { animation-delay: 0.36s; }
+.project-card--delay-7 { animation-delay: 0.42s; }
 
 .project-card--visible:hover,
 .project-card--visible:focus-within {
@@ -51,6 +53,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
   transition: transform var(--transition-slow) var(--ease-expo-out);
 }
 

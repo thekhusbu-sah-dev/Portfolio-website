@@ -1,6 +1,32 @@
+import sriVaariImg from '../assets/projects/sri-vaari-villas.png'
+import nirmanImg from '../assets/projects/nirman-skills.png'
+import globeHopImg from '../assets/projects/globe-hop-travel.png'
+import goldShineImg from '../assets/projects/shree-jewelstudio.png'
+import luxeAuraImg from '../assets/projects/luxeaura-rent.png'
+
 export const PROJECT_FILTERS = ['All', 'Frontend', 'Full-Stack']
 
 export const PROJECTS = [
+  {
+    id: 'sri-vaari-villas',
+    title: 'Sri Vaari Villas',
+    category: 'Frontend',
+    shortDesc:
+      'Luxury gated villa community showcase with interactive floor plans and site-visit booking.',
+    problem:
+      'A 45+ luxury villa residential project in Dharmavaram needed a refined web presence to present architectural layouts, specifications, and site-visit inquiries cleanly. Built an interactive multi-page showcase with carousel hero slides and structured facility views.',
+    features: [
+      'Auto-advancing 3-slide hero carousel with site visit and villa CTAs',
+      'Dedicated pages for Project Layout, Floor Plans, Specifications & Facilities',
+      'Responsive community overview highlighting 45+ exclusive luxury villas',
+      'Direct contact inquiry flows and fast static deployment on Vercel',
+    ],
+    techStack: ['HTML5', 'CSS3', 'JavaScript', 'Vercel'],
+    image: sriVaariImg,
+    imageAlt: 'Sri Vaari Villas live website preview',
+    liveUrl: 'https://sri-vaari-villas.vercel.app/',
+    githubUrl: null,
+  },
   {
     id: 'chandan-tiles',
     title: 'Chandan Tiles & Ceramics',
@@ -24,107 +50,82 @@ export const PROJECTS = [
   },
   {
     id: 'nirman-skill-academy',
-    title: 'Nirman Skill Academy',
+    title: 'Nirman Skills Academy',
     category: 'Frontend',
     shortDesc:
-      'Educational training platform with structured courses and inquiry capture.',
+      'Educational training institute website with course tracks, FAQs, and consultation booking.',
     problem:
-      'Students struggled to compare vocational training tracks and submit admissions queries on mobile devices. Designed an intuitive 8-page training portal featuring clear syllabus breakdowns and streamlined lead generation.',
+      'Students needed a clear, mobile-friendly portal to explore technical and creative training programs and schedule counseling sessions. Built a multi-page academy website featuring course breakdowns, interactive FAQs, and consultation capture.',
     features: [
-      'Responsive multi-page course catalog with clear career track breakdowns',
-      'Interactive enrollment inquiry form with validation and Node.js handling',
-      'Fast-loading card layouts designed for low-bandwidth mobile visitors',
-      'SEO-friendly heading hierarchy and accessible navigation structure',
+      'Structured course catalog covering Graphic Design, Animation & Full-Stack Dev',
+      'Interactive consultation booking form with service selection',
+      'Expandable FAQ accordion and student mentorship highlights',
+      'WhatsApp quick-connect integration deployed on Vercel',
     ],
-    techStack: ['React', 'Tailwind CSS', 'Node.js'],
-    image:
-      'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80',
-    imageAlt: 'Nirman Skill Academy collaborative learning environment',
-    liveUrl: null,
+    techStack: ['HTML5', 'CSS3', 'JavaScript', 'Vercel'],
+    image: nirmanImg,
+    imageAlt: 'Nirman Skills Academy live website preview',
+    liveUrl: 'https://eduhub-web-one.vercel.app/',
     githubUrl: null,
   },
   {
-    id: 'gold-jewelry-ecommerce',
-    title: 'Gold & Jewelry Showcase',
+    id: 'globe-hop-travel',
+    title: 'GlobeHop Travel',
     category: 'Frontend',
     shortDesc:
-      'Luxury jewelry showcase featuring live collection filtering and responsive galleries.',
+      'Multi-page travel agency platform with destination carousels, itineraries, and trip booking.',
     problem:
-      'Traditional jewelry catalogs lacked fast filtering and clean mobile presentation. Engineered a high-contrast storefront showcase paired with Redux Toolkit state management and responsive collection views.',
+      'Travelers planning solo, family, or luxury holidays needed an engaging way to explore international itineraries and travel services in one place. Built a responsive travel showcase with multi-slide hero cards and curated destination galleries.',
     features: [
-      'Live collection catalog with category, purity, and price filtering',
-      'Redux Toolkit collection and inquiry state with instant updates',
-      'Responsive gallery cards designed for high-contrast luxury imagery',
-      'Fast frontend navigation and structured REST API integration',
+      'Interactive hero slider covering Flights, Hotels, Transport, Guides & Visas',
+      'Filterable destination & itinerary carousels across global hotspots',
+      '6-step transparent booking process and traveler-category navigation',
+      'Integrated Google Maps location embed and WhatsApp inquiry support',
     ],
-    techStack: ['React', 'Redux Toolkit', 'Tailwind CSS', 'REST API'],
-    image:
-      'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=80',
-    imageAlt: 'Gold & Jewelry luxury showcase',
-    liveUrl: null,
+    techStack: ['HTML5', 'CSS3', 'JavaScript', 'Vercel'],
+    image: globeHopImg,
+    imageAlt: 'GlobeHop Travel live website preview',
+    liveUrl: 'https://globe-hop-travel.vercel.app/',
     githubUrl: null,
   },
   {
-    id: 'rental-marketplace',
-    title: 'Rental Marketplace',
+    id: 'gold-jewelry-showcase',
+    title: 'Shree JewelStudio (Gold & Jewelry)',
     category: 'Frontend',
     shortDesc:
-      'Housing and vehicle rental platform with interactive cards and filtering.',
+      'Luxury jewelry showcase featuring curated gold, bridal & diamond collections.',
     problem:
-      'Renters needed one unified interface to browse apartments and vehicles with transparent pricing and direct owner contact. Built interactive listing cards and responsive search filters backed by REST endpoints.',
+      'A fine jewelry studio with 30+ years of craftsmanship wanted a high-contrast digital storefront to highlight customized bridal and antique collections. Engineered an elegant multi-page showcase with collection carousels and appointment requests.',
     features: [
-      'Unified search and filter views across housing and vehicle listings',
-      'Interactive property and vehicle cards with availability badges',
-      'Direct owner inquiry and booking request submission workflows',
-      'Clean responsive layout with validated listing detail modals',
+      '3-slide luxury hero carousel with bespoke gold and bridal storytelling',
+      'Curated showcase for Rings, Earrings, Necklaces & Bridal Sets',
+      'Artisan craftsmanship story and hallmark authenticity highlights',
+      'Private boutique consultation & custom design request flow',
     ],
-    techStack: ['React', 'Node.js', 'MongoDB'],
-    image:
-      'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=80',
-    imageAlt: 'Rental Marketplace housing and vehicle platform preview',
-    liveUrl: null,
+    techStack: ['HTML5', 'CSS3', 'JavaScript', 'Vercel'],
+    image: goldShineImg,
+    imageAlt: 'Shree JewelStudio Gold & Jewelry live website preview',
+    liveUrl: 'https://gold-shine-2026-6a6a.vercel.app/',
     githubUrl: null,
   },
   {
-    id: 'expense-tracker',
-    title: 'Expense Tracker Dashboard',
+    id: 'luxeaura-rental-ecommerce',
+    title: 'LuxeAura — Fashion & Rental E-Commerce',
     category: 'Full-Stack',
     shortDesc:
-      'Full-stack financial analytics app with CRUD tracking and cloud storage.',
+      'Full-stack fashion & event rental e-commerce app with authentication, bag, and wishlist.',
     problem:
-      'Spreadsheets made day-to-day income and expense monitoring slow and error-prone across devices. Created a responsive MERN dashboard offering instant balance calculations, category breakdowns, and cloud persistence.',
+      'Shoppers looking to both buy and rent curated couture for events needed seamless account authentication, wishlist saving, and cart checkout. Built a full-stack e-commerce web application with login/signup flows and Shop & Rent sections.',
     features: [
-      'Complete CRUD expense and income tracking with instant balance totals',
-      'Category-wise financial analytics and date-range transaction filtering',
-      'RESTful Express API connected to persistent MongoDB cloud storage',
-      'Clean responsive dashboard deployed on Vercel with fast cold-start loads',
+      'Secure user Login & Create Account authentication workflows',
+      'Dual Shop & Rent couture catalog alongside curated Events styling',
+      'Interactive shopping bag drawer, wishlist management & promo codes',
+      'Full-stack React frontend connected to REST API & Vercel deployment',
     ],
     techStack: ['React', 'Node.js', 'Express', 'MongoDB', 'Vercel'],
-    image:
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80',
-    imageAlt: 'Expense Tracker Dashboard analytics interface',
-    liveUrl: null,
-    githubUrl: 'https://github.com/thekhusbu-sah-dev/expense-tracker-fullstack',
-  },
-  {
-    id: 'food-website-api',
-    title: 'Food Website & Message API',
-    category: 'Full-Stack',
-    shortDesc:
-      'Full-stack food ordering website integrated with a MongoDB Atlas message API.',
-    problem:
-      'A restaurant website needed reliable online menu ordering alongside persistent customer inquiry storage. Built a dedicated Express REST API backed by MongoDB Atlas for real-time order and message handling.',
-    features: [
-      'Dynamic menu browsing with category sections and responsive layouts',
-      'Custom Express REST endpoints for customer orders and contact messages',
-      'MongoDB Atlas cloud database integration with schema validation',
-      'Structured JSON API error handling and instant submission feedback',
-    ],
-    techStack: ['Node.js', 'Express', 'MongoDB Atlas'],
-    image:
-      'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80',
-    imageAlt: 'Food Website & Message API culinary showcase',
-    liveUrl: null,
+    image: luxeAuraImg,
+    imageAlt: 'LuxeAura Fashion & Rental E-Commerce live website preview',
+    liveUrl: 'https://client-omega-six-80.vercel.app/login',
     githubUrl: null,
   },
 ]
